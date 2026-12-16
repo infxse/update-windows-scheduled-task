@@ -1,4 +1,5 @@
 #Requires -Version 7.0
+
 <#
 .SYNOPSIS
     Updates everything on this machine in one go: programs, package managers, dev tools,
