@@ -1,6 +1,6 @@
 # Update-Everything
 
-One PowerShell script that updates everything on a Windows machine: programs,
+A PowerShell script that updates everything on a Windows machine: programs,
 package managers, dev tools, WSL distros, git repos, Defender and Windows Update.
 
 Each step only runs if its tool is installed, a failing step never stops the rest,
@@ -82,3 +82,21 @@ The event source is registered on the first run as admin.
 Once the task is registered, `Start-ScheduledTask Update-Everything` runs it without a UAC prompt.
 
 To keep winget away from a program, pin it: `winget pin add --id Spotify.Spotify`.
+
+## Files
+
+`Update-Everything.ps1` needs the `lib` and `payloads` folders next to it, so clone the repo instead of
+copying the single file.
+
+| Path | What |
+|---|---|
+| `Update-Everything.ps1` | Parameters, the list of steps and the summary. Add or change steps here. |
+| `lib\EventLog.ps1` | Event IDs, Event Log output, critical stop |
+| `lib\Tasks.ps1` | Restart as administrator, scheduled tasks |
+| `lib\Preflight.ps1` | Checks before the run |
+| `lib\StepRunner.ps1` | Runs a step, records its result, progress bars |
+| `lib\Winget.ps1`, `GitRepos.ps1`, `Wsl.ps1`, `PowerShellUpdate.ps1` | The longer steps |
+| `payloads\` | Scripts that run in Windows PowerShell 5.1 or inside WSL |
+
+To add a step, add its name to `$AllSteps` and an `Invoke-Step` block. The position in `$AllSteps` sets
+the step's event ID, so add new ones at the end.
