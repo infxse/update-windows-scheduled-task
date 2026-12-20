@@ -1,2 +1,4 @@
 * text=auto
 *.ps1 text eol=crlf
+# These run inside Linux.
+*.sh  text eol=lf
